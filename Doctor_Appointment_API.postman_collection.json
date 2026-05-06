@@ -1,0 +1,1091 @@
+{
+  "info": {
+    "_postman_id": "8f3d7c2a-6d95-4f17-9e4d-2d6a7f5c9b11",
+    "name": "Doctor Appointment System - Complete API Collection",
+    "description": "Auto-generated collection for all /api/user, /api/doctor, /api/admin endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" },
+    { "key": "aToken", "value": "" },
+    { "key": "dToken", "value": "" },
+    { "key": "docId", "value": "665f0f5b7a8c9d0012345678" },
+    { "key": "userId", "value": "665f0f5b7a8c9d0012345679" },
+    { "key": "appointmentId", "value": "665f0f5b7a8c9d0012345680" }
+  ],
+  "item": [
+    {
+      "name": "🔹 User APIs",
+      "item": [
+        {
+          "name": "1) User Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmed Essam\",\n  \"email\": \"ahmed.user@example.com\",\n  \"password\": \"UserPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/user/register"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2) User Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ahmed.user@example.com\",\n  \"password\": \"UserPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/user/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.environment.set(\"token\", res.token);",
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3) Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "token", "value": "{{token}}" }],
+            "url": "{{baseUrl}}/api/user/get-profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.userData && data.userData._id) pm.environment.set(\"userId\", data.userData._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4) Doctor List (Public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/doctor/list"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.doctors && data.doctors.length) pm.environment.set(\"docId\", data.doctors[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5) Book Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "token", "value": "{{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docId\": \"{{docId}}\",\n  \"slotDate\": \"28_4_2026\",\n  \"slotTime\": \"10:00 AM\",\n  \"message\": \"Follow-up consultation\"\n}"
+            },
+            "url": "{{baseUrl}}/api/user/book-appointment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6) User Appointments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "token", "value": "{{token}}" }],
+            "url": "{{baseUrl}}/api/user/appointments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.appointments && data.appointments.length) pm.environment.set(\"appointmentId\", data.appointments[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7) Cancel Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "token", "value": "{{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/user/cancel-appointment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8) Make Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "token", "value": "{{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/user/make-payment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9) Update User Profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "token", "value": "{{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Ahmed E.", "type": "text" },
+                { "key": "phone", "value": "+201001112223", "type": "text" },
+                { "key": "dob", "value": "1995-08-14", "type": "text" },
+                { "key": "gender", "value": "Male", "type": "text" },
+                { "key": "address", "value": "{\"line1\":\"Nasr City\",\"line2\":\"Cairo\"}", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/user/update-profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🔹 Doctor APIs",
+      "item": [
+        {
+          "name": "1) Doctor Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Dr. Karim Hassan", "type": "text" },
+                { "key": "email", "value": "karim.doctor@example.com", "type": "text" },
+                { "key": "password", "value": "DoctorPass123!", "type": "text" },
+                { "key": "speciality", "value": "Cardiologist", "type": "text" },
+                { "key": "degree", "value": "MBBS, MD", "type": "text" },
+                { "key": "experience", "value": "7 Years", "type": "text" },
+                { "key": "about", "value": "Experienced heart specialist.", "type": "text" },
+                { "key": "fees", "value": "500", "type": "text" },
+                { "key": "address", "value": "{\"line1\":\"Heliopolis\",\"line2\":\"Cairo\"}", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/doctor/register"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2) Doctor Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"karim.doctor@example.com\",\n  \"password\": \"DoctorPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/doctor/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.environment.set(\"dToken\", res.token);",
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3) Doctor Appointments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "dtoken", "value": "{{dToken}}" }],
+            "url": "{{baseUrl}}/api/doctor/appointments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.appointments && data.appointments.length) pm.environment.set(\"appointmentId\", data.appointments[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4) Accept Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "dtoken", "value": "{{dToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/doctor/accept-appointment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5) Complete Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "dtoken", "value": "{{dToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/doctor/complete-appointment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6) Cancel Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "dtoken", "value": "{{dToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/doctor/cancel-appointment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7) Doctor Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "dtoken", "value": "{{dToken}}" }],
+            "url": "{{baseUrl}}/api/doctor/dashboard"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8) Doctor Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "dtoken", "value": "{{dToken}}" }],
+            "url": "{{baseUrl}}/api/doctor/profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.profileData && data.profileData._id) pm.environment.set(\"docId\", data.profileData._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9) Update Doctor Profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "dtoken", "value": "{{dToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Dr. Karim H.", "type": "text" },
+                { "key": "speciality", "value": "Cardiologist", "type": "text" },
+                { "key": "degree", "value": "MBBS, MD", "type": "text" },
+                { "key": "experience", "value": "8 Years", "type": "text" },
+                { "key": "about", "value": "Heart specialist and consultant.", "type": "text" },
+                { "key": "fees", "value": "550", "type": "text" },
+                { "key": "address", "value": "{\"line1\":\"New Cairo\",\"line2\":\"Cairo\"}", "type": "text" },
+                { "key": "available", "value": "true", "type": "text" },
+                { "key": "available_slots", "value": "[{\"date\":\"2026-04-28\",\"slots\":[\"10:00 AM\",\"11:00 AM\"]}]", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/doctor/update-profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10) Doctor List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/doctor/list"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🔹 Admin APIs",
+      "item": [
+        {
+          "name": "1) Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"AdminPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.environment.set(\"aToken\", res.token);",
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2) Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "atoken", "value": "{{aToken}}" }],
+            "url": "{{baseUrl}}/api/admin/dashboard"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3) All Doctors",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "atoken", "value": "{{aToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/all-doctors?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "all-doctors"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.doctors && data.doctors.length) pm.environment.set(\"docId\", data.doctors[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4) Add Doctor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "atoken", "value": "{{aToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Dr. Mona Adel", "type": "text" },
+                { "key": "email", "value": "mona.admin.added@example.com", "type": "text" },
+                { "key": "password", "value": "DoctorPass123!", "type": "text" },
+                { "key": "speciality", "value": "Dermatologist", "type": "text" },
+                { "key": "degree", "value": "MBBS, MSc", "type": "text" },
+                { "key": "experience", "value": "5 Years", "type": "text" },
+                { "key": "about", "value": "Skin specialist.", "type": "text" },
+                { "key": "fees", "value": "400", "type": "text" },
+                { "key": "address", "value": "{\"line1\":\"Maadi\",\"line2\":\"Cairo\"}", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/admin/add-doctor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5) Change Doctor Availability",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docId\": \"{{docId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/change-availability"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6) Admin Appointments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "atoken", "value": "{{aToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/appointments?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "appointments"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.appointments && data.appointments.length) pm.environment.set(\"appointmentId\", data.appointments[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7) Admin Cancel Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/cancel-appointment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8) All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "atoken", "value": "{{aToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/all-users?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "all-users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.users && data.users.length) pm.environment.set(\"userId\", data.users[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9) User Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/user-details"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10) Doctor Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docId\": \"{{docId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/doctor-details"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11) Pending Doctors",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "atoken", "value": "{{aToken}}" }],
+            "url": "{{baseUrl}}/api/admin/pending-doctors"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "    if (data.doctors && data.doctors.length) pm.environment.set(\"docId\", data.doctors[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12) Approve Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docId\": \"{{docId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/approve-doctor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13) Reject Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docId\": \"{{docId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/reject-doctor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14) Delete User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/delete-user"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15) Delete Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "atoken", "value": "{{aToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docId\": \"{{docId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/delete-doctor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is OK\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

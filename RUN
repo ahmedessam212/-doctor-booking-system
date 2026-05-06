@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT_DIR"
+
+start_project() {
+  local project_dir="$1"
+  local script="$2"
+
+  echo "\n=== Starting ${project_dir} ==="
+  cd "$ROOT_DIR/$project_dir"
+  if [ ! -d node_modules ]; then
+    echo "Installing dependencies for ${project_dir}..."
+    npm install
+  fi
+
+  echo "Running ${project_dir}: ${script}"
+  npm run "$script" &
+  echo "$project_dir PID: $!"
+  cd "$ROOT_DIR"
+}
+
+start_project "backend" "server"
+start_project "frontend" "dev"
+start_project "admin-portal" "dev"
+
+echo "\nAll services started. Waiting for processes..."
+wait
